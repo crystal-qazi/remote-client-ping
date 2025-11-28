@@ -1,0 +1,4 @@
+.venv/
+agent/logs
+agent/ping_logs
+ping_logs

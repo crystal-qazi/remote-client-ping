@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Monitoring — Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#071019;
+    --card:#0e1a24;
+    --muted:#9aa8b2;
+    --accent:#00e6af;
+    --danger:#ff6b6b;
+    --glass: rgba(255,255,255,0.03);
+  }
+  body{ background: linear-gradient(180deg,#061019 0%, #051018 100%); color:#dceef2; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; }
+  .topbar{ display:flex; align-items:center; gap:12px; padding:18px 22px; background:var(--card); border-bottom:1px solid rgba(255,255,255,0.03); }
+  .logo { height:42px; width:42px; border-radius:8px; object-fit:cover; }
+  h1{ font-weight:600; margin:0; font-size:1.2rem; color:var(--accent) }
+  .container { max-width:1200px; margin:18px auto; }
+  .card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:10px; border:1px solid rgba(255,255,255,0.04); padding:14px; }
+  .pc-row { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:10px; border-radius:8px; background:var(--glass); margin-bottom:8px; }
+  .pc-name { font-weight:600; font-size:1rem; color:#e8fbf0; }
+  .chip { padding:6px 10px; border-radius:999px; font-weight:600; font-size:0.85rem; }
+  .chip.up { background: rgba(0,230,175,0.12); color:var(--accent); border:1px solid rgba(0,230,175,0.12); }
+  .chip.down { background: rgba(255,107,107,0.12); color:var(--danger); border:1px solid rgba(255,107,107,0.08); }
+  .muted { color:var(--muted); font-size:0.9rem; }
+  #top-stats { display:flex; gap:12px; align-items:center; }
+  .stat-card { padding:10px 14px; border-radius:8px; background:rgba(255,255,255,0.02); min-width:140px; text-align:center; }
+  .stat-num { font-size:1.4rem; font-weight:700; color:var(--accent); }
+  .search { max-width:360px; }
+  .targets-list { font-size:0.9rem; color:var(--muted); }
+  .small { font-size:0.85rem; color:var(--muted); }
+  canvas { display:block; }
+  .pc-link { color:#cfeee6; text-decoration:none; }
+  .pc-link:hover { text-decoration:underline }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <img class="logo" src="/mnt/data/2b682c75-553d-4c5c-97cd-7580318d976c.png" alt="logo"/>
+    <div>
+      <h1>Network Monitoring • Dashboard</h1>
+      <div class="small">Live network status — dynamic targets supported</div>
+    </div>
+    <div style="flex:1"></div>
+    <div id="top-stats">
+      <div class="stat-card card">
+        <div class="small">Total PCs</div>
+        <div id="stat-total" class="stat-num">0</div>
+      </div>
+      <div class="stat-card card">
+        <div class="small">Online</div>
+        <div id="stat-online" class="stat-num">0</div>
+      </div>
+      <div class="stat-card card">
+        <div class="small">Offline</div>
+        <div id="stat-offline" class="stat-num">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card mb-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <input id="searchBox" class="form-control search" placeholder="Search PC name...">
+        <div style="width:50%; text-align:right;" class="small">Auto-refresh every 2s • Charting on PC details</div>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div style="display:flex; gap:18px;">
+        <div style="flex:1">
+          <h5 style="margin-bottom:8px">PCs</h5>
+          <div id="pcList"></div>
+        </div>
+
+        <div style="width:420px">
+          <h5 style="margin-bottom:8px">Summary — Average latency (live)</h5>
+          <canvas id="avgLatencyChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>
